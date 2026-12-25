@@ -35,7 +35,7 @@
 @media(max-width:700px){.partner-card,.partner-invite,.soul-partner-card{grid-template-columns:1fr}.partner-card{gap:1rem;padding:1.35rem}.partner-mark{width:76px;height:76px;font-size:1rem}.partner-invite{gap:1rem;padding:1.5rem}.soul-partner-card{gap:.8rem;padding:1.2rem}.soul-partner-stamp{width:82px;height:82px;font-size:1.15rem}.soul-partner-invite{padding:1.5rem}}
 
 
-.prototype-toggle{display:flex;align-items:center;justify-content:flex-end;gap:.2rem;padding:7px 6vw;font-size:.72rem}
+.prototype-toggle{display:flex;align-items:center;justify-content:flex-start;gap:.2rem;padding:7px 6vw;font-size:.72rem}
 .prototype-toggle a{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:.35rem .75rem;border-radius:999px;text-decoration:none;font-weight:700;transition:background .18s,color .18s}
 .modern-prototype-toggle{border-bottom:1px solid var(--line);background:#f0f3ee;color:#53655b}
 .modern-prototype-toggle a[aria-current="page"]{background:var(--green);color:#fff}
