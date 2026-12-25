@@ -27,7 +27,41 @@
     <section class="modern-membership" id="membership"><div><p class="eyebrow">Your organization</p><h2>RoCo was designed to be your organization.</h2><p>Members help ensure your voice is heard and support better Nordic skiing opportunities across Routt County.</p><div class="member-actions"><a class="button" href="roco-modern-membership.html">Become a member <span aria-hidden="true">↗</span></a><a class="text-link" href="#contact">Ask about a one-time gift <span aria-hidden="true">→</span></a></div><p class="prototype-note">Membership checkout and one-time donation route need owner review.</p></div><div class="membership-aside"><strong>100% of donations fund RoCo initiatives.</strong><span>Volunteer run · community led</span></div></section>
     <section class="modern-about" id="about"><div><p class="eyebrow">Our mission</p><h2>More access.<br>Better skiing.</h2></div><div><p>The Routt County Nordic Ski Association is dedicated to fostering community and communication within the Nordic skiing community in Routt County. RoCo works to improve access to high-quality Nordic skiing through better grooming, stronger communication, and advocacy for trail improvements.</p><p>RoCo welcomes recreational, competitive, and new skiers through education, race and event opportunities, and collaboration with local organizations.</p><a class="text-link" href="roco-modern-about.html">Meet the board <span aria-hidden="true">↗</span></a><div class="community-callout"><span class="callout-icon" aria-hidden="true">✳</span><p><strong>WhatsApp trail condition reports</strong><br>RoCo’s community report group is a popular source of early and late season conditions. Contact RoCo to request access.</p><a href="#contact">Contact RoCo <span aria-hidden="true">→</span></a></div></div></section>
     <section class="modern-contact" id="contact" aria-labelledby="contact-title"><div class="contact-heading"><p class="eyebrow">Send us a message</p><h2 id="contact-title">We’d love to hear from you.</h2><p>Questions about trails, membership, or getting involved? Send RoCo a note.</p></div><div class="contact-layout"><form class="contact-form" aria-label="Send a message to RoCo · prototype only"><label for="modern-name">Name <span aria-hidden="true">*</span></label><input id="modern-name" name="name" type="text" autocomplete="name" required><label for="modern-phone">Phone</label><input id="modern-phone" name="phone" type="tel" autocomplete="tel"><label for="modern-email">Email <span aria-hidden="true">*</span></label><input id="modern-email" name="email" type="email" autocomplete="email" required><label for="modern-message">Message <span aria-hidden="true">*</span></label><textarea id="modern-message" name="message" rows="5" required></textarea><button class="button" type="button">Send message <span aria-hidden="true">→</span></button><p class="prototype-note">Prototype form only. This does not send or store your message.</p></form><div class="contact-info-grid"><article class="contact-info-card"><span class="card-kicker">Email</span><h3>Get in touch</h3><a href="mailto:roconordic@gmail.com">roconordic@gmail.com</a></article><article class="contact-info-card"><span class="card-kicker">Location</span><h3>Find us locally</h3><p>Steamboat Springs,<br>Colorado 80487</p></article></div></div></section>
-  </main>
+  <dialog class="newsletter-dialog modern-newsletter-dialog" id="newsletter-dialog" aria-labelledby="newsletter-title" aria-describedby="newsletter-copy">
+  <form method="dialog" class="newsletter-close-form"><button class="newsletter-close" type="submit" aria-label="Close newsletter signup" autofocus>×</button></form>
+  <p class="eyebrow">RoCo news &amp; community notes</p>
+  <h2 id="newsletter-title">Stay in the loop.</h2>
+  <p id="newsletter-copy">Get occasional updates about trail conditions, events, and what RoCo is working on.</p>
+  <label for="newsletter-email">Email address</label>
+  <input id="newsletter-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <button class="button" id="newsletter-join" type="button">Join the email list <span aria-hidden="true">→</span></button>
+  <p class="newsletter-demo-note" id="newsletter-feedback">Prototype only. Signup is not connected; your address will not be sent or stored.</p>
+  <form method="dialog"><button class="newsletter-dismiss" type="submit">Not now</button></form>
+</dialog>
+</main>
   <footer class="modern-footer compact-footer"><a href="mailto:roconordic@gmail.com">roconordic@gmail.com</a><span>Steamboat Springs, Colorado 80487</span><small>Routt County Nordic Ski Association</small></footer>
+<script>
+  (() => {
+    const dialog = document.getElementById('newsletter-dialog');
+    const email = document.getElementById('newsletter-email');
+    const feedback = document.getElementById('newsletter-feedback');
+    const storageKey = 'roco-newsletter-dismissed';
+    try {
+      if (sessionStorage.getItem(storageKey) !== 'yes') dialog.showModal();
+    } catch {
+      dialog.showModal();
+    }
+    dialog.addEventListener('close', () => {
+      try { sessionStorage.setItem(storageKey, 'yes'); } catch {}
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.getElementById('newsletter-join').addEventListener('click', () => {
+      if (!email.reportValidity()) return;
+      feedback.textContent = 'Demo only: your address was not sent or saved.';
+    });
+  })();
+</script>
 </body>
 </html>
